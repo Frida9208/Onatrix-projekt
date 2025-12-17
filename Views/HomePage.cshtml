@@ -1,0 +1,57 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>
+@{
+    Layout = "_Layout";
+}
+
+<!-- Hero Section -->
+<section class="hero-block">
+    <div class="container">
+        <h1>Välkommen till vår sida</h1>
+        <p>Detta är en hero-sektion med viktigt innehåll</p>
+        <a href="#content" class="btn btn-primary">Läs mer</a>
+    </div>
+</section>
+
+<!-- Innehållssektion -->
+<section id="content" class="content-section">
+    <div class="container">
+        <h2>Våra tjänster</h2>
+
+        <!-- TextBlock exempel -->
+        <div class="text-block">
+            <h3>Text Block</h3>
+            <p>Detta är ett exempel på ett textblock som du kan redigera i Umbraco.</p>
+        </div>
+
+        <!-- ImageTextBlock exempel -->
+        <div class="image-text-block">
+            <div class="image-side">
+                <img src="https://via.placeholder.com/400x300" alt="Placeholder" style="width:100%; border-radius:8px;">
+            </div>
+            <div class="text-side">
+                <h3>Bild & Text Block</h3>
+                <p>Detta är ett block med bild och text sida vid sida. Perfekt för att visa produkter eller tjänster.</p>
+            </div>
+        </div>
+
+        <!-- ContactBlock exempel -->
+        <div class="contact-block">
+            <h2>Kontakta oss</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Namn" required>
+                <input type="email" placeholder="E-post" required>
+                <textarea placeholder="Meddelande" rows="5" required></textarea>
+                <button type="submit">Skicka</button>
+            </form>
+        </div>
+
+        <!-- PosterBlock exempel -->
+        <div class="poster-block">
+            <img src="https://via.placeholder.com/1200x400" alt="Poster" style="width:100%;">
+            <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; color:white;">
+                <h2>Specialerbjudande!</h2>
+                <p>Limited time offer</p>
+            </div>
+        </div>
+    </div>
+</section>

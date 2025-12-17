@@ -1,0 +1,134 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem<ContactFormBlock>>
+@using Umbraco.Cms.Core.Models.Blocks
+
+@{
+    // Hämta blockets data
+    var content = Model.Content;
+    
+    // Generera ett unikt ID för formuläret
+    var formId = "contact-form-" + Guid.NewGuid().ToString("N").Substring(0, 8);
+}
+
+<div class="contact-form-block">
+    <h2>@content.Value("formTitle")</h2>
+    
+    <form id="@formId" class="contact-form" onsubmit="return handleFormSubmit('@formId')">
+        <!-- Namn -->
+        <div class="form-group">
+            <label for="@(formId)-name">@content.Value("nameLabel")</label>
+            <input type="text" 
+                   id="@(formId)-name" 
+                   name="name" 
+                   required 
+                   placeholder="Ange ditt namn">
+            <div class="error-message" id="@(formId)-name-error"></div>
+        </div>
+        
+        <!-- E-post -->
+        <div class="form-group">
+            <label for="@(formId)-email">@content.Value("emailLabel")</label>
+            <input type="email" 
+                   id="@(formId)-email" 
+                   name="email" 
+                   required 
+                   placeholder="ange@epost.se">
+            <div class="error-message" id="@(formId)-email-error"></div>
+        </div>
+        
+        <!-- Meddelande -->
+        <div class="form-group">
+            <label for="@(formId)-message">@content.Value("messageLabel")</label>
+            <textarea id="@(formId)-message" 
+                      name="message" 
+                      rows="5" 
+                      required 
+                      placeholder="Skriv ditt meddelande här..."></textarea>
+            <div class="error-message" id="@(formId)-message-error"></div>
+        </div>
+        
+        <!-- Integritetscheckbox (om aktiverad) -->
+        @if (content.Value<bool>("showPrivacyCheckbox"))
+        {
+            <div class="form-group checkbox-group">
+                <input type="checkbox" 
+                       id="@(formId)-privacy" 
+                       name="privacy" 
+                       required>
+                <label for="@(formId)-privacy">
+                    @Html.Raw(content.Value("privacyText"))
+                </label>
+                <div class="error-message" id="@(formId)-privacy-error"></div>
+            </div>
+        }
+        
+        <!-- Submit-knapp -->
+        <button type="submit" class="submit-btn">
+            @content.Value("submitButtonText")
+        </button>
+        
+        <!-- Success-meddelande (dolt från början) -->
+        <div id="@(formId)-success" class="success-message" style="display: none;">
+            @Html.Raw(content.Value("successMessage"))
+        </div>
+    </form>
+</div>
+
+<script>
+    // Enkel frontend-validering
+    function handleFormSubmit(formId) {
+        event.preventDefault();
+        
+        const form = document.getElementById(formId);
+        let isValid = true;
+        
+        // Rensa tidigare felmeddelanden
+        form.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+        
+        // Validera namn
+        const nameInput = form.querySelector('[name="name"]');
+        if (!nameInput.value.trim()) {
+            document.getElementById(formId + '-name-error').textContent = 'Namn är obligatoriskt';
+            isValid = false;
+        }
+        
+        // Validera e-post
+        const emailInput = form.querySelector('[name="email"]');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailInput.value)) {
+            document.getElementById(formId + '-email-error').textContent = 'Ange en giltig e-postadress';
+            isValid = false;
+        }
+        
+        // Validera meddelande
+        const messageInput = form.querySelector('[name="message"]');
+        if (!messageInput.value.trim()) {
+            document.getElementById(formId + '-message-error').textContent = 'Meddelande är obligatoriskt';
+            isValid = false;
+        }
+        
+        // Validera checkbox (om den finns)
+        const privacyCheckbox = form.querySelector('[name="privacy"]');
+        if (privacyCheckbox && !privacyCheckbox.checked) {
+            document.getElementById(formId + '-privacy-error').textContent = 'Du måste godkänna villkoren';
+            isValid = false;
+        }
+        
+        // Om allt är OK - visa success-meddelande
+        if (isValid) {
+            form.style.display = 'none';
+            document.getElementById(formId + '-success').style.display = 'block';
+            
+            // Logga data till konsolen (för debugging)
+            console.log('Form submitted:', {
+                name: nameInput.value,
+                email: emailInput.value,
+                message: messageInput.value
+            });
+            
+            // Här skulle man normalt skicka till backend
+            // alert('Formulär skickat! (Ingen backend implementerad för G-kravet)');
+        }
+        
+        return false; // Förhindra faktisk submit
+    }
+</script>

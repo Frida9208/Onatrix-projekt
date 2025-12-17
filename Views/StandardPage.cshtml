@@ -1,0 +1,13 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+
+<h1>@Model.Value("pageTitle")</h1>
+
+@Html.GetBlockListHtml(Model.Value("blocks"))
+<ul>
+@foreach (var post in Model.Children())
+{
+    <li>
+        <strong>@post.Name</strong>
+    </li>
+}
+</ul>

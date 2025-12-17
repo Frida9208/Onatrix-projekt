@@ -1,0 +1,22 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+
+<section>
+    <h2>@Model.Value("heading")</h2>
+    <p>@Model.Value("text")</p>
+
+    <form>
+        <div>
+            <input type="text" placeholder="Name" />
+        </div>
+
+        <div>
+            <input type="email" placeholder="Email" />
+        </div>
+
+        <div>
+            <textarea placeholder="Message"></textarea>
+        </div>
+
+        <button type="submit">Send</button>
+    </form>
+</section>
